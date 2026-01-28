@@ -1,0 +1,358 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #3498db;
+    --sidebar-bg: #2c3e50;
+    --text-main: #333;
+    --text-light: #fff;
+    --gray: #f4f7f6;
+}
+
+* { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body {
+    margin: 0;
+    background: #e0e4e8;
+    display: flex;
+    height: 100vh;
+}
+
+.editor {
+    width: 420px;
+    background: #fff;
+    padding: 25px;
+    overflow-y: auto;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+header h2 { margin: 0; color: var(--primary); }
+header p { font-size: 13px; color: #777; margin-bottom: 20px; }
+
+.group {
+    background: var(--gray);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.group h4 { margin: 0 0 10px 0; font-size: 14px; display: flex; align-items: center; }
+.icon { margin-right: 8px; font-style: normal; }
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.inner-group {
+    background: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    position: relative;
+    border-left: 3px solid var(--accent);
+}
+
+.remove-btn {
+    background: #ff7675;
+    color: white;
+    border: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 10px;
+    float: right;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.main-btn:hover { background: #219150; }
+
+.add-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* HAZIRDA CHECKBOX DIZAYNI */
+.current-work-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    background: #ebf5ff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 5px;
+    border: 1px solid #d0e7ff;
+    font-size: 12px;
+    color: #2980b9;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.current-work-label:hover { background: #d0e7ff; }
+
+.current-work-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.preview {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.a4 {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    display: flex;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.sidebar {
+    width: 30%;
+    background: var(--sidebar-bg) !important;
+    color: var(--text-light);
+    padding: 30px 20px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.photo-area {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.2);
+    overflow: hidden;
+}
+
+.photo-area img { width: 100%; height: 100%; object-fit: cover; }
+
+.sidebar h3 {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 5px;
+    margin: 30px 0 15px;
+}
+
+.side-item { margin-bottom: 15px; font-size: 12px; }
+.side-item .label { font-weight: 600; color: var(--accent); margin-bottom: 2px; }
+
+/* TELEFON LINKI STILLERI */
+#outPhone a, #outEmail a {
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.main-content {
+    width: 70%;
+    padding: 50px 40px;
+}
+
+.cv-header h1 { margin: 0; font-size: 36px; color: var(--primary); }
+.cv-header .subtitle { color: var(--accent); font-weight: 600; letter-spacing: 2px; font-size: 14px; }
+
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+    margin: 30px 0 15px;
+    text-transform: uppercase;
+}
+
+.timeline-item { margin-bottom: 15px; }
+.timeline-item .date { font-size: 12px; font-weight: 600; color: #888; }
+.timeline-item .title { font-weight: 700; color: #333; }
+.timeline-item .desc { font-size: 13px; color: #666; }
+
+.dot-row { margin-bottom: 10px; font-size: 12px; }
+.dots { display: flex; gap: 4px; margin-top: 5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+.dot.active { background: var(--accent) !important; -webkit-print-color-adjust: exact; }
+
+.comp-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.comp-list li { background: var(--gray); padding: 5px 12px; border-radius: 20px; font-size: 12px; }
+
+.text-block { white-space: pre-wrap; font-size: 13px; line-height: 1.5; }
+
+@media print {
+    @page { size: A4; margin: 0; }
+    .no-print { display: none !important; }
+    body { background: white; margin: 0; }
+    .preview { padding: 0; overflow: visible; display: block; }
+    .a4 { box-shadow: none; width: 210mm; height: 297mm; margin: 0; border: none; }
+    .sidebar { background-color: #2c3e50 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+/* --- Premium Footer Dizaynı --- */
+.app-footer {
+    margin-top: 50px;
+    padding: 30px 20px;
+    text-align: center;
+    background: #ffffff;
+    position: relative;
+}
+
+/* Üst hissədəki zərif xətt effekti */
+.footer-divider {
+    height: 1px;
+    width: 80%;
+    margin: 0 auto 20px;
+    background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+}
+
+.app-footer p {
+    margin: 5px 0;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Tarix hissəsi */
+.copyright {
+    font-size: 11px;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Əsas mətn */
+.credits {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* ARKDİV - Müasir Mavi Vurğu */
+.brand {
+    color: #2980b9;
+    font-weight: 700;
+    position: relative;
+    padding: 0 3px;
+    transition: 0.3s;
+}
+
+/* Nağı Şirəliyev - Qızılı/Premium Vurğu */
+.author {
+    color: #d4af37; /* Gold tona yaxın */
+    background: rgba(212, 175, 55, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    display: inline-block;
+    transition: 0.3s;
+}
+
+/* Hover effekti - Mausu üzərinə gətirəndə canlansın */
+.app-footer:hover .author {
+    background: rgba(212, 175, 55, 0.2);
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.15);
+}
+
+.app-footer:hover .brand {
+    color: #3498db;
+}
+
+/* Çap zamanı footer gizlənsin ki, CV-nin içində çıxmasın */
+@media print {
+    .app-footer {
+        display: none !important;
+    }
+}
+
+
+/* 1. Sertifikat siyahısının nöqtələrini silmək və səliqəli (kapsul) etmək */
+.cert-list { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    padding: 0; 
+    margin: 0;
+    list-style: none; /* Nöqtələri tamamilə silir */
+}
+
+.cert-list li { 
+    background: #f4f7f6; /* Boz fon */
+    padding: 5px 12px; 
+    border-radius: 20px; 
+    font-size: 12px; 
+    color: #444;
+}
+
+/* 2. İş təcrübəsində vəzifə rəngini tarix rəngi ilə (boz) eyniləşdirmək */
+.timeline-item .desc { 
+    font-size: 13px; 
+    color: #888 !important; /* Tarix rəngi ilə eyni boz tonu */
+    font-weight: 500;
+}
+
+/* 3. Tam və təsirli Premium Footer dizaynı */
+.app-footer {
+    margin-top: 50px;
+    padding: 30px 20px;
+    text-align: center;
+    background: #ffffff;
+    position: relative;
+}
+
+.footer-divider {
+    height: 1px;
+    width: 80%;
+    margin: 0 auto 20px;
+    background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+}
+
+.copyright {
+    font-size: 11px;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.credits {
+    font-size: 13px;
+    color: #444;
+}
+
+.brand {
+    color: #2980b9; /* ARKDİV üçün mavi rəng */
+    font-weight: 700;
+}
+
+.author {
+    color: #d4af37; /* Sizin adınız üçün qızılı/premium rəng */
+    background: rgba(212, 175, 55, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}

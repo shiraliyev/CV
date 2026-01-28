@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV NSH</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./favicon.png">
+</head>
+<body>
+
+<div class="editor no-print">
+    <header>
+        <h2>CV Redaktor</h2>
+        <p>Məlumatları daxil edin və dərhal nəticəni görün.</p>
+    </header>
+
+    <button class="main-btn" onclick="printCV()">📄 PDF OLARAQ YADDA SAXLA</button>
+
+    <div class="group">
+        <h4><i class="icon">👤</i> Şəxsi Məlumatlar</h4>
+        <div class="file-upload">
+            <label for="inPhoto">Şəkil seçin</label>
+            <input type="file" id="inPhoto" accept="image/*">
+        </div>
+        <input type="text" id="inName" placeholder="Ad və Soyad">
+        <input type="email" id="inEmail" placeholder="Elektron poçt">
+        <input type="tel" id="inPhone" placeholder="Telefon nömrəsi">
+        <input type="text" id="inAddr" placeholder="Yaşayış ünvanı">
+        
+        <label style="font-size: 11px; color: #555;">Doğum tarixi:</label>
+        <div style="display: flex; gap: 5px;">
+            <input type="number" id="inDay" placeholder="Gün" min="1" max="31">
+            <input type="number" id="inMonth" placeholder="Ay" min="1" max="12">
+            <input type="number" id="inYear" placeholder="İl" min="1950" max="2026">
+        </div>
+    </div>
+
+    <div class="group">
+        <h4><i class="icon">🎓</i> Təhsil</h4>
+        <div id="edInputs"></div>
+        <button class="add-btn" onclick="addEd()">+ Təhsil əlavə et</button>
+    </div>
+
+    <div class="group">
+        <h4><i class="icon">💼</i> İş təcrübəsi</h4>
+        <div id="jobInputs"></div>
+        <button class="add-btn" onclick="addJob()">+ İş yeri əlavə et</button>
+    </div>
+
+    <div class="group">
+        <h4><i class="icon">📜</i> Sertifikatlar</h4>
+        <div id="certInputs"></div>
+        <button class="add-btn" onclick="addCert()">+ Sertifikat əlavə et</button>
+    </div>
+
+    <div class="group">
+        <h4><i class="icon">💻</i> Texniki bacarıqlar</h4>
+        <div id="compInputs"></div>
+        <button class="add-btn" onclick="addComp()">+ Bilik əlavə et</button>
+    </div>
+
+    <div class="group">
+        <h4><i class="icon">📊</i> Səviyyələr (1-5)</h4>
+        <div class="skill-input">Analitik düşüncə <input type="number" id="sk1" value="5" max="5" min="0"></div>
+        <div class="skill-input">Stresə davamlılıq <input type="number" id="sk2" value="4" max="5" min="0"></div>
+        <div class="skill-input">Komandada işləmə <input type="number" id="sk5" value="5" max="5" min="0"></div>
+        <div class="skill-input">Məsuliyyət <input type="number" id="sk6" value="5" max="5" min="0"></div>
+        <hr>
+        <div class="skill-input">Azərbaycan dili <input type="number" id="sk7" value="5" max="5" min="0"></div>
+        <div class="skill-input">İngilis dili <input type="number" id="sk3" value="3" max="5" min="0"></div>
+        <div class="skill-input">Rus dili <input type="number" id="sk4" value="3" max="5" min="0"></div>
+    </div>
+
+    <div class="group">
+        <h4><i class="icon">🎯</i> Karyera hədəfi və Haqqında</h4>
+        <textarea id="inTarget" placeholder="Karyera hədəfiniz..."></textarea>
+        <textarea id="inAbout" placeholder="Şəxsi keyfiyyətləriniz..."></textarea>
+    </div>
+
+    <footer class="app-footer">
+        <div class="footer-divider"></div>
+        <p class="copyright">© 2026 Bütün hüquqlar qorunur</p>
+        <p class="credits">
+            Bu tətbiq <strong class="brand">ARKDİV</strong> üçün 
+            <strong class="author">Nağı Şirəliyev</strong> tərəfindən xüsusi olaraq hazırlanmışdır.
+        </p>
+    </footer>
+</div>
+
+<div class="preview">
+    <div class="a4">
+        <div class="sidebar">
+            <div class="photo-area">
+                <img id="outPhoto" src="https://via.placeholder.com/150" alt="Profil">
+            </div>
+            
+            <section>
+                <h3>ƏLAQƏ</h3>
+                <div class="side-item"><div class="label">E-poçt</div><div id="outEmail"></div></div>
+                <div class="side-item"><div class="label">Telefon</div><div id="outPhone"></div></div>
+                <div class="side-item"><div class="label">Ünvan</div><div id="outAddr"></div></div>
+                <div class="side-item"><div class="label">Doğum</div><div id="outBday"></div></div>
+            </section>
+            
+            <section>
+                <h3>Fərdi keyfiyyətlər</h3>
+                <div id="outSkills"></div>
+            </section>
+            
+            <section>
+                <h3>DİLLƏR</h3>
+                <div id="outLangs"></div>
+            </section>
+        </div>
+
+        <div class="main-content">
+            <header class="cv-header">
+                <h1 id="outNameMain">AD SOYAD</h1>
+                <p class="subtitle" id="outStatus">PEŞƏKAR MƏLUMATLAR</p>
+            </header>
+            
+            <div class="section">
+                <div class="section-title">TƏHSİL</div>
+                <div id="outEducation" class="timeline"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">İŞ TƏCRÜBƏSİ</div>
+                <div id="outJobs" class="timeline"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">SERTİFİKATLAR</div>
+                <ul id="outCert" class="cert-list"></ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">TEXNİKİ BACARIQLAR</div>
+                <ul id="outComp" class="comp-list"></ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">KARYERA HƏDƏFİ</div>
+                <div id="outTarget" class="text-block"></div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">HAQQIMDA</div>
+                <div id="outAbout" class="text-block"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
